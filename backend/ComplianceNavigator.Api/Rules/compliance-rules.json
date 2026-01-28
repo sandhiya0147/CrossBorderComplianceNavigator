@@ -1,0 +1,23 @@
+[
+  {
+    "Country": "EU",
+    "ActionType": "DataShare",
+    "DataType": "Personal",
+    "Decision": "Block",
+    "Reason": "GDPR restricts sharing personal data outside EU without safeguards."
+  },
+  {
+    "Country": "India",
+    "ActionType": "DataShare",
+    "DataType": "Personal",
+    "Decision": "Warn",
+    "Reason": "Personal data sharing requires user consent under DPDP Act."
+  },
+  {
+    "Country": "US",
+    "ActionType": "HireEmployee",
+    "DataType": "NA",
+    "Decision": "Allow",
+    "Reason": "Hiring allowed under federal employment laws."
+  }
+]

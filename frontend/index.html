@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cross-Border Compliance Navigator</title>
+ 
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+ 
+    .container {
+      max-width: 700px;
+      margin: 40px auto;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      overflow: hidden;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 30px;
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 28px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .header p {
+      margin-top: 8px;
+      opacity: 0.9;
+      font-size: 14px;
+    }
+
+    .content {
+      padding: 40px;
+    }
+ 
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 8px;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+ 
+    select {
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      font-size: 15px;
+      transition: all 0.3s ease;
+      background: #f8f9fa;
+      color: #333;
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23333' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+      padding-right: 40px;
+    }
+
+    select:focus {
+      outline: none;
+      border-color: #667eea;
+      background: white;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+ 
+    button {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 8px;
+    }
+ 
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    button.secondary {
+      background: linear-gradient(135deg, #4b5563 0%, #374151 100%);
+      margin-top: 32px;
+    }
+
+    button.secondary:hover {
+      box-shadow: 0 10px 25px rgba(75, 85, 99, 0.4);
+    }
+ 
+    .result {
+      margin-top: 30px;
+      padding: 24px;
+      border-radius: 12px;
+      display: none;
+      animation: slideIn 0.4s ease;
+      border-left: 6px solid;
+    }
+
+    .result.active {
+      display: block;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .result h3 {
+      margin-bottom: 16px;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .result p {
+      margin-bottom: 12px;
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    .result p:last-child {
+      margin-bottom: 0;
+    }
+
+    .result b {
+      font-weight: 600;
+      display: inline-block;
+      min-width: 150px;
+    }
+ 
+    .allow {
+      background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+      color: #065f46;
+      border-left-color: #16a34a;
+    }
+ 
+    .warn {
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+      color: #92400e;
+      border-left-color: #f59e0b;
+    }
+ 
+    .block {
+      background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+      color: #7f1d1d;
+      border-left-color: #dc2626;
+    }
+
+    .error {
+      background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+      color: #991b1b;
+      border-left-color: #dc2626;
+      padding: 16px;
+      border-radius: 10px;
+      margin-top: 16px;
+      font-size: 14px;
+    }
+ 
+    .audit {
+      margin-top: 30px;
+      background: #f9fafb;
+      padding: 24px;
+      border-radius: 12px;
+      border: 2px solid #e5e7eb;
+      display: none;
+      animation: slideIn 0.4s ease;
+    }
+
+    .audit.active {
+      display: block;
+    }
+
+    .audit h3 {
+      color: #1f2937;
+      margin-bottom: 16px;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .audit ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .audit li {
+      padding: 12px 16px;
+      margin-bottom: 8px;
+      background: white;
+      border-radius: 8px;
+      font-size: 14px;
+      border-left: 4px solid #667eea;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .audit li:hover {
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transform: translateX(4px);
+    }
+
+    .audit li:last-child {
+      margin-bottom: 0;
+    }
+
+    .audit .timestamp {
+      color: #6b7280;
+      font-size: 13px;
+    }
+
+    .audit .action-type {
+      color: #374151;
+      font-weight: 500;
+    }
+
+    .audit .decision {
+      font-weight: 600;
+      margin-left: auto;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+    }
+
+    .audit .decision.Allow {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .audit .decision.Warn {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .audit .decision.Block {
+      background: #fee2e2;
+      color: #7f1d1d;
+    }
+
+    .loading {
+      display: none;
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .loading.active {
+      display: block;
+    }
+
+    .spinner {
+      border: 3px solid #f3f3f3;
+      border-top: 3px solid #667eea;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .empty-state {
+      text-align: center;
+      color: #6b7280;
+      padding: 20px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .content {
+        padding: 30px 24px;
+      }
+
+      .header h1 {
+        font-size: 24px;
+      }
+
+      .header p {
+        font-size: 13px;
+      }
+
+      .result b {
+        display: block;
+        margin-bottom: 4px;
+      }
+
+      .audit li {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .audit .decision {
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+ 
+<body>
+ 
+  <div class="container">
+    <div class="header">
+      <h1>
+        <span>🌐</span>
+        Cross-Border Compliance Navigator
+      </h1>
+      <p>Intelligent compliance evaluation for global operations</p>
+    </div>
+
+    <div class="content">
+      <form onsubmit="event.preventDefault(); checkCompliance();">
+        <div class="form-group">
+          <label for="actionType">Action Type</label>
+          <select id="actionType" required>
+            <option value="DataShare">Data Share</option>
+            <option value="HireEmployee">Hire Employee</option>
+          </select>
+        </div>
+ 
+        <div class="form-group">
+          <label for="sourceCountry">Source Country</label>
+          <select id="sourceCountry" required>
+            <option value="EU">EU</option>
+            <option value="India">India</option>
+            <option value="US">US</option>
+          </select>
+        </div>
+ 
+        <div class="form-group">
+          <label for="dataType">Data Type</label>
+          <select id="dataType" required>
+            <option value="Personal">Personal</option>
+            <option value="Financial">Financial</option>
+          </select>
+        </div>
+ 
+        <button type="submit" id="checkBtn">Check Compliance</button>
+      </form>
+
+      <div class="loading" id="loading">
+        <div class="spinner"></div>
+        <p style="margin-top: 12px; color: #666;">Evaluating compliance...</p>
+      </div>
+ 
+      <div id="result"></div>
+ 
+      <button class="secondary" onclick="loadAuditLogs()">
+        📋 View Audit Logs
+      </button>
+     
+      <div id="logs" class="audit"></div>
+    </div>
+  </div>
+ 
+  <script>
+    const API_BASE = "http://localhost:5115"; // 🔴 CHANGE PORT IF NEEDED
+ 
+    async function checkCompliance() {
+      const resultDiv = document.getElementById("result");
+      const loadingDiv = document.getElementById("loading");
+      const checkBtn = document.getElementById("checkBtn");
+
+      // Show loading state
+      loadingDiv.classList.add('active');
+      resultDiv.innerHTML = '';
+      resultDiv.classList.remove('active');
+      checkBtn.disabled = true;
+
+      const action = {
+        actionType: document.getElementById("actionType").value,
+        sourceCountry: document.getElementById("sourceCountry").value,
+        targetCountry: "US",
+        dataType: document.getElementById("dataType").value
+      };
+ 
+      try {
+        const res = await fetch(`${API_BASE}/api/compliance/evaluate`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(action)
+        });
+
+        const data = await res.json();
+       
+        let cssClass = "allow";
+        let icon = "✅";
+        if (data.status === "Warn") {
+          cssClass = "warn";
+          icon = "⚠️";
+        }
+        if (data.status === "Block") {
+          cssClass = "block";
+          icon = "🚫";
+        }
+ 
+        resultDiv.innerHTML = `
+          <div class="result ${cssClass} active">
+            <h3>${icon} Status: ${data.status}</h3>
+            <p><b>Reason:</b> ${data.reason}</p>
+            <p><b>Suggested Action:</b> ${data.suggestedAction}</p>
+          </div>
+        `;
+      } catch (err) {
+        resultDiv.innerHTML = `
+          <div class="error">
+            ❌ <strong>Error:</strong> Unable to connect to backend. Please ensure the API is running on ${API_BASE}
+          </div>
+        `;
+      } finally {
+        loadingDiv.classList.remove('active');
+        checkBtn.disabled = false;
+      }
+    }
+ 
+    async function loadAuditLogs() {
+      const logsDiv = document.getElementById("logs");
+      logsDiv.innerHTML = '<div class="loading active"><div class="spinner"></div></div>';
+      logsDiv.classList.add('active');
+
+      try {
+        const res = await fetch(`${API_BASE}/api/audit/logs`);
+        const logs = await res.json();
+
+        if (!logs || logs.length === 0) {
+          logsDiv.innerHTML = `
+            <div class="empty-state">
+              📭 No audit logs yet. Perform a compliance check first.
+            </div>
+          `;
+          return;
+        }
+ 
+        let html = "<h3>📋 Audit Logs</h3><ul>";
+        logs.forEach(l => {
+          html += `
+            <li>
+              <span class="timestamp">${new Date(l.timestamp).toLocaleString()}</span>
+              <span class="action-type">${l.actionType}</span>
+              <span>${l.sourceCountry} → US</span>
+              <span class="decision ${l.decision}">${l.decision}</span>
+            </li>
+          `;
+        });
+        html += "</ul>";
+ 
+        logsDiv.innerHTML = html;
+      } catch (err) {
+        logsDiv.innerHTML = `
+          <div class="error">
+            ❌ <strong>Error:</strong> Unable to load audit logs from ${API_BASE}
+          </div>
+        `;
+      }
+    }
+  </script>
+ 
+</body>
+</html>
